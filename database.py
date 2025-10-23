@@ -7,7 +7,7 @@ def initialize_db():
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     
-    # --- NEW: Table for Providers ---
+    # --- NEW: Table for Providers, possible room for expansion later w/ automated/comprehensive list ---
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS providers (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -16,7 +16,7 @@ def initialize_db():
     """)
     
     # --- UPDATED: Components Table ---
-    # We've added provider_id and catalog_number
+    # Added provider_id and catalog_number
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS components (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -30,7 +30,7 @@ def initialize_db():
     );
     """)
     
-    # (This table is unchanged)
+    # (This table is unchanged, please dont mess with it...)
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS protocols (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -38,7 +38,7 @@ def initialize_db():
     );
     """)
     
-    # (This table is unchanged)
+    # (This table is unchanged, also pls dont mess..)
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS protocol_components (
         protocol_id INTEGER,

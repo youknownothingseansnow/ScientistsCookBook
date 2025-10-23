@@ -92,7 +92,7 @@ def delete_component(id):
 st.set_page_config(page_title="Pantry", layout="wide")
 st.title("🫙 Pantry: Manage Lab Stocks")
 
-# --- 1. MANAGE PROVIDERS (NEW SECTION) ---
+# --- 1. MANAGE PROVIDERS (new addition, lets see if this is useful..) ---
 st.header("1. Manage Providers")
 col1, col2 = st.columns([1, 2])
 
@@ -113,7 +113,7 @@ with col2:
 
 st.divider()
 
-# --- 2. ADD NEW COMPONENT FORM (UPDATED) ---
+# --- 2. ADD NEW COMPONENT FORM (seems to work?) ---
 st.header("2. Add New Component")
 
 # Get provider data for the dropdown
@@ -148,7 +148,7 @@ with st.form(key="add_component_form", clear_on_submit=True):
 
 st.divider()
 
-# --- 3. EDIT/DELETE COMPONENT SECTION (UPDATED) ---
+# --- 3. EDIT/DELETE COMPONENT SECTION (tweaked...) ---
 st.header("3. Edit or Delete Component")
 
 all_components_df = get_all_components_display() # Use the display function

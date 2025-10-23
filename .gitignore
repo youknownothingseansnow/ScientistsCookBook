@@ -1,0 +1,15 @@
+# Virtual Environment
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Database File
+cookbook.db
+
+# OS Files
+.DS_Store
+
+# Pytest Cache
+.pytest_cache/

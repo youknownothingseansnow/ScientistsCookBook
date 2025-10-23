@@ -1,8 +1,10 @@
+import io # For in-memory Excel file
+from streamlit_extras.keyboard_text import key # For copy-to-clipboard functionality
 import streamlit as st
 import pandas as pd
 import sqlite3
-from logic import calculate_master_mix # <-- Import our "brains"
-import io # <-- We'll need this for the Excel export
+from logic import calculate_master_mix # <-- Import the "brains"
+import io # <-- Need this for the Excel export
 
 DB_NAME = "cookbook.db"
 
@@ -83,18 +85,41 @@ else:
 if 'recipe_df' in st.session_state:
     st.divider()
     st.header("✅ Your Master Mix Recipe")
-    
-    recipe_df_to_display = st.session_state['recipe_df']
-    
-    if recipe_df_to_display.empty:
+
+    recipe_df = st.session_state['recipe_df'] # Get the DataFrame from memory
+
+    if recipe_df.empty:
         st.warning("This protocol has no ingredients. Please edit it on the 'Recipes' page.")
     else:
         st.dataframe(
-            recipe_df_to_display, 
+            recipe_df, 
             hide_index=True,
             use_container_width=True
         )
-        
-        # This is the placeholder for Week 5's tasks
+
         st.subheader("Export Recipe")
-        st.write("*(Export buttons will be added in the next step)*")
+        col1, col2 = st.columns(2)
+
+        # --- FEATURE 1: Download .xlsx ---
+        with col1:
+            # Create an in-memory Excel file
+            output = io.BytesIO()
+            with pd.ExcelWriter(output, engine='openpyxl') as writer:
+                recipe_df.to_excel(writer, sheet_name='MasterMix_Recipe', index=False)
+
+            st.download_button(
+                label="📥 Download .xlsx",
+                data=output.getvalue(),
+                file_name="MasterMix_Recipe.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            )
+
+        # --- FEATURE 2: Copy for ELN ---
+        with col2:
+            # Convert the DataFrame to a Markdown string (perfect for ELNs)
+            recipe_markdown = recipe_df.to_markdown(index=False)
+
+            if st.button("📋 Copy for Benchling/ELN"):
+                # This is a small hack from streamlit-extras to copy text
+                key(recipe_markdown, " ") 
+                st.toast("Recipe copied to clipboard!")

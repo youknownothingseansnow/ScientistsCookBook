@@ -23,7 +23,7 @@ MASS_VOL_UNITS = {
     'mg/L': 1e-6,
     'µg/L': 1e-9,
     'ng/L': 1e-12,
-    # This one is special
+    # This one is super special, but common in biology labs
     'ng/µL': 1e-6  # ng/µL is the same as mg/mL or µg/nL
 }
 
